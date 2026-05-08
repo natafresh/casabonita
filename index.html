@@ -22,52 +22,45 @@
   --amber-bg: #fdf3e0;
   --blue: #1d5fa0;
   --blue-bg: #e8f0fb;
-  --carry-pos: #1c7c50;
-  --carry-neg: #b83232;
   --radius: 12px;
   --radius-sm: 7px;
 }
 @media (prefers-color-scheme: dark) {
   :root {
-    --bg: #141210;
-    --surface: #1d1b17;
-    --surface2: #252219;
-    --border: #333028;
-    --border2: #4a4840;
-    --text: #ede9e1;
-    --text2: #a09d96;
-    --text3: #6b6860;
-    --green: #3dbf7e;
-    --green-bg: #0c2618;
-    --red: #e06060;
-    --red-bg: #2b1010;
-    --amber: #e0b040;
-    --amber-bg: #2b2005;
-    --blue: #60a0e8;
-    --blue-bg: #0e1f3a;
-    --carry-pos: #3dbf7e;
-    --carry-neg: #e06060;
+    --bg: #141210; --surface: #1d1b17; --surface2: #252219;
+    --border: #333028; --border2: #4a4840;
+    --text: #ede9e1; --text2: #a09d96; --text3: #6b6860;
+    --green: #3dbf7e; --green-bg: #0c2618;
+    --red: #e06060; --red-bg: #2b1010;
+    --amber: #e0b040; --amber-bg: #2b2005;
+    --blue: #60a0e8; --blue-bg: #0e1f3a;
   }
 }
 *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 body { background: var(--bg); color: var(--text); font-family: -apple-system,'Segoe UI',system-ui,sans-serif; min-height: 100vh; }
-.app { max-width: 800px; margin: 0 auto; padding: 2rem 1rem 5rem; }
+.app { max-width: 820px; margin: 0 auto; padding: 2rem 1rem 5rem; }
 
 /* Header */
 .top { display: flex; align-items: center; justify-content: space-between; margin-bottom: 2rem; flex-wrap: wrap; gap: 12px; }
 .app-name { font-size: 1.4rem; font-weight: 700; letter-spacing: -0.03em; }
 .app-name span { color: var(--text2); font-weight: 400; font-size: 1rem; margin-left: 6px; }
+.top-right { display: flex; align-items: center; gap: 10px; }
 .month-nav { display: flex; align-items: center; gap: 8px; }
 .month-label { font-size: 1rem; font-weight: 600; min-width: 150px; text-align: center; }
 .btn-nav { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-sm); width: 32px; height: 32px; cursor: pointer; color: var(--text2); font-size: 1.1rem; display: flex; align-items: center; justify-content: center; transition: background .15s; }
 .btn-nav:hover { background: var(--surface2); }
+.btn-config { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-sm); padding: 0 12px; height: 32px; cursor: pointer; color: var(--text2); font-size: .82rem; display: flex; align-items: center; gap: 6px; transition: background .15s; white-space: nowrap; }
+.btn-config:hover { background: var(--surface2); }
+.btn-config.active { background: var(--blue-bg); border-color: var(--blue); color: var(--blue); }
 
-/* Income card */
+/* Cards */
 .card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 1.25rem; margin-bottom: 1rem; }
-.card-title { font-size: 0.7rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.09em; color: var(--text3); margin-bottom: 1rem; }
+.card-title { font-size: .7rem; font-weight: 700; text-transform: uppercase; letter-spacing: .09em; color: var(--text3); margin-bottom: 1rem; }
+
+/* Income */
 .income-row { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 1rem; }
 @media(max-width:480px){ .income-row { grid-template-columns:1fr; } }
-.field label { display: block; font-size: 0.8rem; color: var(--text2); margin-bottom: 5px; }
+.field label { display: block; font-size: .8rem; color: var(--text2); margin-bottom: 5px; }
 .eur { position: relative; }
 .eur-sym { position: absolute; left: 10px; top: 50%; transform: translateY(-50%); color: var(--text3); font-size: .9rem; pointer-events: none; }
 .eur input { width: 100%; padding: 9px 10px 9px 24px; border: 1px solid var(--border); border-radius: var(--radius-sm); background: var(--surface2); color: var(--text); font-size: 1rem; font-weight: 600; }
@@ -84,45 +77,41 @@ body { background: var(--bg); color: var(--text); font-family: -apple-system,'Se
 .c-red { color: var(--red); }
 .c-amber { color: var(--amber); }
 
-/* Categories table */
-.cat-section { margin-bottom: .5rem; }
-.group-label { font-size: .7rem; font-weight: 700; text-transform: uppercase; letter-spacing: .09em; color: var(--text3); padding: 1rem 0 .5rem; }
-
+/* Tables */
 .cat-table { width: 100%; border-collapse: collapse; }
 .cat-table thead th { font-size: .72rem; color: var(--text3); font-weight: 500; padding: 0 6px 8px; text-align: right; }
 .cat-table thead th:first-child { text-align: left; }
-.cat-table thead th.th-name { width: 100%; }
-.cat-table thead th.th-num { min-width: 74px; }
-.cat-table thead th.th-del { width: 28px; }
-
+.th-hint { font-size: .65rem; font-weight: 400; color: var(--text3); display: block; }
 .cat-row td { border-top: 1px solid var(--border); padding: 8px 6px; vertical-align: middle; }
 .cat-row:first-of-type td { border-top: none; }
 .name-cell { display: flex; align-items: center; gap: 8px; }
 .cat-emoji { font-size: 1rem; }
 .cat-lbl { font-size: .9rem; }
-
 .num-cell { text-align: right; }
 .cat-input { width: 74px; padding: 5px 7px; border: 1px solid transparent; border-radius: var(--radius-sm); background: transparent; color: var(--text); font-size: .9rem; text-align: right; transition: all .15s; }
 .cat-input:hover { border-color: var(--border); background: var(--surface2); }
 .cat-input:focus { outline: none; border-color: var(--border2); background: var(--surface2); }
-
 .carry-cell { text-align: right; min-width: 60px; }
 .carry-val { font-size: .8rem; font-weight: 600; }
-.carry-pos { color: var(--carry-pos); }
-.carry-neg { color: var(--carry-neg); }
+.carry-pos { color: var(--green); }
+.carry-neg { color: var(--red); }
 .carry-zero { color: var(--text3); }
-
 .eff-cell { text-align: right; }
 .eff-val { font-size: .88rem; font-weight: 600; color: var(--text2); }
-
 .diff-cell { text-align: right; min-width: 56px; }
 .diff-val { font-size: .8rem; font-weight: 600; }
 .diff-ok { color: var(--green); }
 .diff-over { color: var(--red); }
 .diff-zero { color: var(--text3); }
-
 .del-btn { background: none; border: none; cursor: pointer; color: var(--text3); padding: 3px 5px; border-radius: 4px; font-size: .82rem; }
 .del-btn:hover { color: var(--red); }
+
+/* Periodic section in month view */
+.periodic-card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 1.25rem; margin-bottom: 1rem; }
+.periodic-badge { display: inline-flex; align-items: center; gap: 5px; background: var(--amber-bg); color: var(--amber); border-radius: 4px; font-size: .68rem; font-weight: 700; padding: 2px 7px; margin-bottom: 1rem; text-transform: uppercase; letter-spacing: .06em; }
+.per-row td { border-top: 1px solid var(--border); padding: 8px 6px; vertical-align: middle; }
+.per-row:first-of-type td { border-top: none; }
+.per-freq { font-size: .72rem; color: var(--text3); }
 
 /* Add row */
 .add-row { display: flex; gap: 8px; margin-top: 10px; align-items: center; }
@@ -143,14 +132,28 @@ body { background: var(--bg); color: var(--text); font-family: -apple-system,'Se
 .prog-pct { font-size: .78rem; color: var(--text2); }
 .prog-pct b { color: var(--text); }
 
-/* Column header tooltip */
-.th-hint { font-size: .65rem; font-weight: 400; color: var(--text3); display: block; }
+/* ── CONFIG SCREEN ── */
+#configScreen { display: none; }
+.config-intro { font-size: .88rem; color: var(--text2); margin-bottom: 1.5rem; line-height: 1.6; }
+.config-table { width: 100%; border-collapse: collapse; }
+.config-table thead th { font-size: .72rem; color: var(--text3); font-weight: 500; padding: 0 6px 8px; text-align: left; }
+.config-table thead th.th-r { text-align: right; }
+.cfg-row td { border-top: 1px solid var(--border); padding: 9px 6px; vertical-align: middle; }
+.cfg-row:first-of-type td { border-top: none; }
+.cfg-input { width: 100%; padding: 6px 8px; border: 1px solid var(--border); border-radius: var(--radius-sm); background: var(--surface2); color: var(--text); font-size: .88rem; }
+.cfg-input:focus { outline: none; border-color: var(--border2); }
+.cfg-input-sm { width: 70px; padding: 6px 8px; border: 1px solid var(--border); border-radius: var(--radius-sm); background: var(--surface2); color: var(--text); font-size: .88rem; text-align: right; }
+.cfg-input-sm:focus { outline: none; border-color: var(--border2); }
+.cfg-select { padding: 6px 8px; border: 1px solid var(--border); border-radius: var(--radius-sm); background: var(--surface2); color: var(--text); font-size: .88rem; }
+.cfg-select:focus { outline: none; border-color: var(--border2); }
+.next-due { font-size: .72rem; color: var(--text3); white-space: nowrap; }
+.next-due.soon { color: var(--amber); font-weight: 600; }
 
 /* Footer */
 .footer { text-align: center; margin-top: 2.5rem; font-size: .7rem; color: var(--text3); }
 
-/* Carry info banner */
-.carry-banner { background: var(--blue-bg); border: 1px solid var(--border); border-radius: var(--radius-sm); padding: 8px 12px; font-size: .78rem; color: var(--text2); margin-bottom: 1rem; display: flex; align-items: center; gap: 6px; }
+/* Carry banner */
+.carry-banner { background: var(--blue-bg); border: 1px solid var(--border); border-radius: var(--radius-sm); padding: 8px 12px; font-size: .78rem; color: var(--text2); margin-bottom: 1rem; }
 .carry-banner.hidden { display: none; }
 </style>
 </head>
@@ -159,86 +162,139 @@ body { background: var(--bg); color: var(--text); font-family: -apple-system,'Se
 
   <div class="top">
     <div class="app-name">🏡 Casa Bonita <span>presupuesto</span></div>
-    <div class="month-nav">
-      <button class="btn-nav" onclick="changeMonth(-1)">‹</button>
-      <span class="month-label" id="monthLabel"></span>
-      <button class="btn-nav" onclick="changeMonth(1)">›</button>
-    </div>
-  </div>
-
-  <!-- Ingresos -->
-  <div class="card">
-    <div class="card-title">Ingresos del mes — cuenta común</div>
-    <div class="income-row">
-      <div class="field">
-        <label>Nata</label>
-        <div class="eur"><span class="eur-sym">€</span><input type="number" id="incNata" placeholder="0" oninput="recalc()"/></div>
-      </div>
-      <div class="field">
-        <label>Thomas</label>
-        <div class="eur"><span class="eur-sym">€</span><input type="number" id="incThomas" placeholder="0" oninput="recalc()"/></div>
-      </div>
-    </div>
-    <div class="metrics">
-      <div class="metric"><div class="metric-lbl">Total ingresos</div><div class="metric-val c-default" id="mTotal">€0</div></div>
-      <div class="metric"><div class="metric-lbl">Total presupuestado</div><div class="metric-val c-amber" id="mBudgeted">€0</div></div>
-      <div class="metric"><div class="metric-lbl">Disponible restante</div><div class="metric-val c-green" id="mLeft">€0</div></div>
-    </div>
-  </div>
-
-  <div class="carry-banner hidden" id="carryBanner">
-    ↩ Este mes incluye arrastre del mes anterior.
-  </div>
-
-  <!-- Categorías -->
-  <div class="card">
-    <div class="card-title">Gastos por categoría</div>
-    <table class="cat-table">
-      <thead>
-        <tr>
-          <th class="th-name" style="text-align:left">Categoría</th>
-          <th class="th-num">Presupuesto<span class="th-hint">base editable</span></th>
-          <th class="th-num">Arrastre<span class="th-hint">mes anterior</span></th>
-          <th class="th-num">Efectivo<span class="th-hint">base + arrastre</span></th>
-          <th class="th-num">Real<span class="th-hint">gasto real</span></th>
-          <th class="th-num">+/−<span class="th-hint">efectivo − real</span></th>
-          <th class="th-del"></th>
-        </tr>
-      </thead>
-      <tbody id="catBody"></tbody>
-    </table>
-    <div class="add-row">
-      <input class="input-emoji" id="newEmoji" placeholder="📌" maxlength="2"/>
-      <input class="input-name" id="newName" placeholder="Nueva categoría…" onkeydown="if(event.key==='Enter')addCat()"/>
-      <button class="btn-add" onclick="addCat()">+ Añadir</button>
-    </div>
-    <div class="prog-wrap">
-      <div class="prog-track" id="progTrack"></div>
-      <div class="prog-foot">
-        <div class="prog-legend" id="progLegend"></div>
-        <div class="prog-pct" id="progPct"></div>
+    <div class="top-right">
+      <button class="btn-config" id="btnConfig" onclick="toggleConfig()">⚙ Gastos periódicos</button>
+      <div class="month-nav">
+        <button class="btn-nav" onclick="changeMonth(-1)">‹</button>
+        <span class="month-label" id="monthLabel"></span>
+        <button class="btn-nav" onclick="changeMonth(1)">›</button>
       </div>
     </div>
   </div>
+
+  <!-- ══ CONFIG SCREEN ══ -->
+  <div id="configScreen">
+    <div class="card">
+      <div class="card-title">Gastos periódicos — configuración</div>
+      <p class="config-intro">
+        Define aquí los gastos que no se pagan todos los meses. Aparecerán automáticamente en el mes que toca, con el importe ya rellenado.
+      </p>
+      <table class="config-table">
+        <thead>
+          <tr>
+            <th style="width:30px"></th>
+            <th>Nombre</th>
+            <th class="th-r">Importe</th>
+            <th>Cada</th>
+            <th>Primer pago</th>
+            <th class="th-r">Próximo</th>
+            <th style="width:28px"></th>
+          </tr>
+        </thead>
+        <tbody id="cfgBody"></tbody>
+      </table>
+      <div class="add-row" style="margin-top:14px">
+        <input class="input-emoji" id="cfgEmoji" placeholder="📌" maxlength="2"/>
+        <input class="input-name" id="cfgName" placeholder="Nombre del gasto…" onkeydown="if(event.key==='Enter')addPeriodic()"/>
+        <button class="btn-add" onclick="addPeriodic()">+ Añadir</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ══ MONTH SCREEN ══ -->
+  <div id="monthScreen">
+
+    <!-- Ingresos -->
+    <div class="card">
+      <div class="card-title">Ingresos del mes — cuenta común</div>
+      <div class="income-row">
+        <div class="field">
+          <label>Nata</label>
+          <div class="eur"><span class="eur-sym">€</span><input type="number" id="incNata" placeholder="0" oninput="recalc();saveState()"/></div>
+        </div>
+        <div class="field">
+          <label>Thomas</label>
+          <div class="eur"><span class="eur-sym">€</span><input type="number" id="incThomas" placeholder="0" oninput="recalc();saveState()"/></div>
+        </div>
+      </div>
+      <div class="metrics">
+        <div class="metric"><div class="metric-lbl">Total ingresos</div><div class="metric-val c-default" id="mTotal">€0</div></div>
+        <div class="metric"><div class="metric-lbl">Total presupuestado</div><div class="metric-val c-amber" id="mBudgeted">€0</div></div>
+        <div class="metric"><div class="metric-lbl">Disponible restante</div><div class="metric-val c-green" id="mLeft">€0</div></div>
+      </div>
+    </div>
+
+    <div class="carry-banner hidden" id="carryBanner">↩ Este mes incluye arrastre del mes anterior.</div>
+
+    <!-- Gastos periódicos del mes -->
+    <div id="periodicSection" style="display:none">
+      <div class="periodic-card">
+        <div class="periodic-badge">📅 Toca este mes</div>
+        <table class="cat-table">
+          <thead>
+            <tr>
+              <th style="text-align:left">Gasto periódico</th>
+              <th class="th-r">Previsto</th>
+              <th class="th-r">Real</th>
+              <th class="th-r">+/−</th>
+            </tr>
+          </thead>
+          <tbody id="periodicBody"></tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- Gastos mensuales -->
+    <div class="card">
+      <div class="card-title">Gastos mensuales</div>
+      <table class="cat-table">
+        <thead>
+          <tr>
+            <th style="text-align:left">Categoría</th>
+            <th class="th-r">Presupuesto</th>
+            <th class="th-r">Real</th>
+            <th class="th-r">+/−</th>
+            <th style="width:28px"></th>
+          </tr>
+        </thead>
+        <tbody id="catBody"></tbody>
+      </table>
+      <div class="add-row">
+        <input class="input-emoji" id="newEmoji" placeholder="📌" maxlength="2"/>
+        <input class="input-name" id="newName" placeholder="Nueva categoría…" onkeydown="if(event.key==='Enter')addCat()"/>
+        <button class="btn-add" onclick="addCat()">+ Añadir</button>
+      </div>
+      <div class="prog-wrap">
+        <div class="prog-track" id="progTrack"></div>
+        <div class="prog-foot">
+          <div class="prog-legend" id="progLegend"></div>
+          <div class="prog-pct" id="progPct"></div>
+        </div>
+      </div>
+    </div>
+
+  </div><!-- end monthScreen -->
 
   <div class="footer" id="lastSaved">—</div>
 </div>
 
 <script>
 const MONTHS = ['Enero','Febrero','Marzo','Abril','Mayo','Junio','Julio','Agosto','Septiembre','Octubre','Noviembre','Diciembre'];
-const COLORS = ['#1c7c50','#1d5fa0','#966000','#7a3b9e','#b83232','#1a7070','#6b5ea8','#2e7d32','#a04d1a','#1a5f7a','#8b6c00','#3a5a9e'];
+const FREQ_LABELS = { 1:'cada mes', 2:'cada 2 meses', 3:'cada 3 meses', 4:'cada 4 meses', 6:'cada 6 meses', 12:'anual' };
+const COLORS = ['#1c7c50','#1d5fa0','#966000','#7a3b9e','#b83232','#1a7070','#6b5ea8','#2e7d32','#a04d1a','#1a5f7a','#8b6c00','#3a5a9e','#7c4a1c','#1c5c7c'];
 
 const DEFAULT_CATS = [
   {name:'Hipoteca / alquiler', emoji:'🏠'},
   {name:'Suministros', emoji:'💡'},
-  {name:'Comunidad / internet', emoji:'📡'},
+  {name:'Comunidad', emoji:'🏘️'},
   {name:'Supermercado', emoji:'🛒'},
   {name:'Guardería / cole', emoji:'👶'},
   {name:'Ropa niño', emoji:'🧒'},
   {name:'Actividades peque', emoji:'🎨'},
-  {name:'Seguro hogar', emoji:'🏠'},
+  {name:'SS Natalia', emoji:'🧾'},
+  {name:'SS Thomas', emoji:'🧾'},
+  {name:'Seguro hogar', emoji:'🔒'},
   {name:'Seguro vida', emoji:'🫀'},
-  {name:'Seguro salud', emoji:'🩺'},
   {name:'Transporte', emoji:'🚌'},
   {name:'Salud y farmacia', emoji:'💊'},
   {name:'Restaurantes y ocio', emoji:'🍽️'},
@@ -247,225 +303,268 @@ const DEFAULT_CATS = [
   {name:'Ahorro', emoji:'💰'},
 ];
 
+const DEFAULT_PERIODIC = [
+  { name:'Agua', emoji:'💧', amount:'', every:2, startYear: new Date().getFullYear(), startMonth: new Date().getMonth() },
+  { name:'Seguro coche', emoji:'🚗', amount:'', every:12, startYear: new Date().getFullYear(), startMonth: new Date().getMonth() },
+];
+
 let curYear = new Date().getFullYear();
 let curMonth = new Date().getMonth();
+let configOpen = false;
 
-function monthKey(y, m) { return `cb_${y}_${String(m+1).padStart(2,'0')}`; }
-function prevKey() {
-  let pm = curMonth - 1, py = curYear;
-  if (pm < 0) { pm = 11; py--; }
-  return monthKey(py, pm);
-}
+// ── Storage helpers ──
+function monthKey(y,m){ return `cb_${y}_${String(m+1).padStart(2,'0')}`; }
+function prevKey(){ let pm=curMonth-1,py=curYear; if(pm<0){pm=11;py--;} return monthKey(py,pm); }
+function loadRaw(k){ try{ const r=localStorage.getItem(k); return r?JSON.parse(r):null; }catch(e){return null;} }
+function saveRaw(k,d){ localStorage.setItem(k,JSON.stringify(d)); }
 
-function loadRaw(key) {
-  try { const r = localStorage.getItem(key); return r ? JSON.parse(r) : null; } catch(e) { return null; }
-}
-function saveRaw(key, data) {
-  localStorage.setItem(key, JSON.stringify(data));
-}
+// Config stored separately
+function loadConfig(){ return loadRaw('cb_config') || { periodic: DEFAULT_PERIODIC.map(p=>({...p})) }; }
+function saveConfig(c){ saveRaw('cb_config',c); }
 
+let config = loadConfig();
 let state = null;
 
-function initMonth() {
-  const key = monthKey(curYear, curMonth);
+// ── Month state ──
+function initMonth(){
+  const key = monthKey(curYear,curMonth);
   const existing = loadRaw(key);
-  if (existing) { state = existing; return; }
-
-  // New month — inherit from previous
+  if(existing){ state=existing; return; }
   const prev = loadRaw(prevKey());
   const cats = prev
-    ? prev.cats.map(c => ({
-        name: c.name,
-        emoji: c.emoji,
-        budget: c.budget,  // copy base budget
-        actual: '',
-        carryover: computeCarryover(c)  // calculate from prev
-      }))
-    : DEFAULT_CATS.map(c => ({...c, budget:'', actual:'', carryover:0}));
-
-  state = { incNata:'', incThomas:'', cats };
+    ? prev.cats.map(c=>({ name:c.name, emoji:c.emoji, budget:c.budget, actual:'', carryover:computeCarryover(c) }))
+    : DEFAULT_CATS.map(c=>({...c, budget:'', actual:'', carryover:0}));
+  // periodic actual slots — keyed by periodic index
+  const periodicActual = {};
+  state = { incNata:'', incThomas:'', cats, periodicActual };
   saveRaw(key, state);
 }
 
-function computeCarryover(prevCat) {
-  const budget = parseFloat(prevCat.budget) || 0;
-  const actual = parseFloat(prevCat.actual) || 0;
-  const prevCarry = parseFloat(prevCat.carryover) || 0;
-  const effective = budget + prevCarry;
-  return Math.round((effective - actual) * 100) / 100;
+function computeCarryover(c){
+  const eff = (parseFloat(c.budget)||0) + (parseFloat(c.carryover)||0);
+  return Math.round((eff - (parseFloat(c.actual)||0))*100)/100;
 }
 
-function save() {
-  saveRaw(monthKey(curYear, curMonth), state);
-  const t = new Date();
-  document.getElementById('lastSaved').textContent = `Guardado a las ${pad(t.getHours())}:${pad(t.getMinutes())}`;
+function saveState(){ saveRaw(monthKey(curYear,curMonth), state); stamp(); }
+function stamp(){ const t=new Date(); document.getElementById('lastSaved').textContent=`Guardado ${pad(t.getHours())}:${pad(t.getMinutes())}`; }
+function pad(n){ return String(n).padStart(2,'0'); }
+function n(v){ return parseFloat(v)||0; }
+function fmt(v,sign){
+  const abs=Math.abs(Math.round(v)).toLocaleString('es-ES');
+  if(sign&&v>0) return '+€'+abs;
+  if(v<0) return '−€'+abs;
+  return '€'+abs;
 }
-function pad(n) { return String(n).padStart(2,'0'); }
-function n(v) { return parseFloat(v) || 0; }
-function fmt(v, sign) {
-  const abs = Math.abs(Math.round(v));
-  const s = abs.toLocaleString('es-ES');
-  if (sign && v > 0) return '+€' + s;
-  if (v < 0) return '−€' + s;
-  return '€' + s;
+function esc(s){ return String(s||'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;'); }
+
+// ── Which periodic expenses are due this month? ──
+function isDue(p){
+  const startTotal = p.startYear*12 + p.startMonth;
+  const curTotal = curYear*12 + curMonth;
+  if(curTotal < startTotal) return false;
+  return (curTotal - startTotal) % p.every === 0;
 }
 
-function render() {
-  document.getElementById('incNata').value = state.incNata || '';
-  document.getElementById('incThomas').value = state.incThomas || '';
+function nextDue(p){
+  const startTotal = p.startYear*12 + p.startMonth;
+  let t = curYear*12 + curMonth;
+  if(t < startTotal) t = startTotal;
+  else {
+    const diff = t - startTotal;
+    const rem = diff % p.every;
+    if(rem !== 0) t += (p.every - rem);
+    else t += p.every;
+  }
+  const y = Math.floor(t/12), m = t%12;
+  return `${MONTHS[m].substring(0,3)} ${y}`;
+}
+
+// ── Render month ──
+function renderMonth(){
+  document.getElementById('incNata').value = state.incNata||'';
+  document.getElementById('incThomas').value = state.incThomas||'';
   renderCats();
+  renderPeriodic();
   recalc();
 }
 
-function renderCats() {
+function renderCats(){
   const tbody = document.getElementById('catBody');
-  tbody.innerHTML = '';
-  const hasCarry = state.cats.some(c => n(c.carryover) !== 0);
-  document.getElementById('carryBanner').classList.toggle('hidden', !hasCarry);
+  tbody.innerHTML='';
+  const hasCarry = state.cats.some(c=>n(c.carryover)!==0);
+  document.getElementById('carryBanner').classList.toggle('hidden',!hasCarry);
 
-  state.cats.forEach((cat, i) => {
-    const base = n(cat.budget);
-    const carry = n(cat.carryover);
-    const effective = base + carry;
-    const actual = n(cat.actual);
-    const diff = effective - actual;
-    const hasData = base > 0 || actual > 0 || carry !== 0;
-
-    const tr = document.createElement('tr');
-    tr.className = 'cat-row';
-
-    // carry display
-    let carryClass = 'carry-zero', carryText = '—';
-    if (carry > 0) { carryClass = 'carry-pos'; carryText = fmt(carry, true); }
-    else if (carry < 0) { carryClass = 'carry-neg'; carryText = fmt(carry); }
-
-    // diff display
-    let diffClass = 'diff-zero', diffText = '—';
-    if (hasData) {
-      if (diff > 0) { diffClass = 'diff-ok'; diffText = fmt(diff, true); }
-      else if (diff < 0) { diffClass = 'diff-over'; diffText = fmt(diff); }
-      else { diffClass = 'diff-zero'; diffText = '€0'; }
-    }
-
-    tr.innerHTML = `
+  state.cats.forEach((cat,i)=>{
+    const base=n(cat.budget), carry=n(cat.carryover), eff=base+carry, actual=n(cat.actual);
+    const diff=eff-actual, hasData=base>0||actual>0||carry!==0;
+    let diffClass='diff-zero', diffText='—';
+    if(hasData){ diffClass=diff>0?'diff-ok':diff<0?'diff-over':'diff-zero'; diffText=diff===0?'€0':fmt(diff,diff>0); }
+    let carryHint='';
+    if(carry>0) carryHint=`<span style="font-size:.68rem;color:var(--green);display:block">+${Math.abs(Math.round(carry)).toLocaleString('es-ES')} arrastre</span>`;
+    else if(carry<0) carryHint=`<span style="font-size:.68rem;color:var(--red);display:block">-${Math.abs(Math.round(carry)).toLocaleString('es-ES')} arrastre</span>`;
+    const effDisplay = hasData||carry!==0 ? `<span style="font-size:.72rem;color:var(--text3);display:block">= ${Math.round(eff).toLocaleString('es-ES')} efectivo</span>` : '';
+    const tr=document.createElement('tr'); tr.className='cat-row';
+    tr.innerHTML=`
       <td><div class="name-cell"><span class="cat-emoji">${esc(cat.emoji||'📌')}</span><span class="cat-lbl">${esc(cat.name)}</span></div></td>
-      <td class="num-cell"><input class="cat-input" type="number" placeholder="—" value="${esc(cat.budget)}" oninput="catChange(${i},'budget',this.value)"/></td>
-      <td class="carry-cell"><span class="carry-val ${carryClass}">${carryText}</span></td>
-      <td class="eff-cell"><span class="eff-val">${hasData || carry!==0 ? fmt(effective) : '—'}</span></td>
+      <td class="num-cell">
+        <input class="cat-input" type="number" placeholder="—" value="${esc(cat.budget)}" oninput="catChange(${i},'budget',this.value)"/>
+        ${carry!==0 ? carryHint+effDisplay : ''}
+      </td>
       <td class="num-cell"><input class="cat-input" type="number" placeholder="—" value="${esc(cat.actual)}" oninput="catChange(${i},'actual',this.value)"/></td>
       <td class="diff-cell"><span class="diff-val ${diffClass}">${diffText}</span></td>
-      <td><button class="del-btn" onclick="delCat(${i})" title="Eliminar">✕</button></td>
-    `;
+      <td><button class="del-btn" onclick="delCat(${i})">✕</button></td>`;
     tbody.appendChild(tr);
   });
 }
 
-function catChange(i, field, val) {
-  state.cats[i][field] = val;
-  // update diff cell inline
-  const tr = document.getElementById('catBody').querySelectorAll('tr.cat-row')[i];
-  if (tr) {
-    const base = n(state.cats[i].budget);
-    const carry = n(state.cats[i].carryover);
-    const effective = base + carry;
-    const actual = n(state.cats[i].actual);
-    const diff = effective - actual;
-    const hasData = base > 0 || actual > 0 || carry !== 0;
-
-    const diffEl = tr.querySelector('.diff-val');
-    if (diffEl) {
-      if (!hasData) { diffEl.textContent = '—'; diffEl.className = 'diff-val diff-zero'; }
-      else if (diff > 0) { diffEl.textContent = fmt(diff, true); diffEl.className = 'diff-val diff-ok'; }
-      else if (diff < 0) { diffEl.textContent = fmt(diff); diffEl.className = 'diff-val diff-over'; }
-      else { diffEl.textContent = '€0'; diffEl.className = 'diff-val diff-zero'; }
-
-      const effEl = tr.querySelector('.eff-val');
-      if (effEl) effEl.textContent = hasData || carry !== 0 ? fmt(effective) : '—';
-    }
+function catChange(i,field,val){
+  state.cats[i][field]=val;
+  const tr=document.getElementById('catBody').querySelectorAll('tr.cat-row')[i];
+  if(tr){
+    const base=n(state.cats[i].budget),carry=n(state.cats[i].carryover),eff=base+carry,actual=n(state.cats[i].actual);
+    const diff=eff-actual, hasData=base>0||actual>0||carry!==0;
+    const dEl=tr.querySelector('.diff-val');
+    if(dEl){ dEl.textContent=!hasData?'—':diff===0?'€0':fmt(diff,diff>0); dEl.className='diff-val '+(!hasData?'diff-zero':diff>0?'diff-ok':diff<0?'diff-over':'diff-zero'); }
   }
-  recalc();
-  save();
+  recalc(); saveState();
 }
 
-function delCat(i) {
-  state.cats.splice(i, 1);
-  renderCats();
-  recalc();
-  save();
+function delCat(i){ state.cats.splice(i,1); renderCats(); recalc(); saveState(); }
+
+function addCat(){
+  const name=document.getElementById('newName').value.trim(); if(!name)return;
+  const emoji=document.getElementById('newEmoji').value.trim()||'📌';
+  state.cats.push({name,emoji,budget:'',actual:'',carryover:0});
+  document.getElementById('newName').value=''; document.getElementById('newEmoji').value='';
+  renderCats(); recalc(); saveState();
 }
 
-function addCat() {
-  const name = document.getElementById('newName').value.trim();
-  if (!name) return;
-  const emoji = document.getElementById('newEmoji').value.trim() || '📌';
-  state.cats.push({name, emoji, budget:'', actual:'', carryover: 0});
-  document.getElementById('newName').value = '';
-  document.getElementById('newEmoji').value = '';
-  renderCats();
-  recalc();
-  save();
+function renderPeriodic(){
+  const due = config.periodic.map((p,i)=>({p,i})).filter(({p})=>isDue(p));
+  const section = document.getElementById('periodicSection');
+  if(due.length===0){ section.style.display='none'; return; }
+  section.style.display='block';
+  const tbody=document.getElementById('periodicBody');
+  tbody.innerHTML='';
+  if(!state.periodicActual) state.periodicActual={};
+  due.forEach(({p,i})=>{
+    const previsto=n(p.amount), actual=n(state.periodicActual[i]||'');
+    const diff=previsto-actual, hasData=previsto>0||actual>0;
+    let diffClass='diff-zero', diffText='—';
+    if(hasData){ diffClass=diff>0?'diff-ok':diff<0?'diff-over':'diff-zero'; diffText=diff===0?'€0':fmt(diff,diff>0); }
+    const tr=document.createElement('tr'); tr.className='per-row';
+    tr.innerHTML=`
+      <td><div class="name-cell"><span class="cat-emoji">${esc(p.emoji||'📅')}</span>
+        <div><span class="cat-lbl">${esc(p.name)}</span><br><span class="per-freq">${FREQ_LABELS[p.every]||'cada '+p.every+' meses'}</span></div>
+      </div></td>
+      <td class="num-cell"><span class="eff-val">${previsto>0?fmt(previsto):'—'}</span></td>
+      <td class="num-cell"><input class="cat-input" type="number" placeholder="—" value="${esc(state.periodicActual[i]||'')}" oninput="perChange(${i},this.value)"/></td>
+      <td class="diff-cell"><span class="diff-val ${diffClass}">${diffText}</span></td>`;
+    tbody.appendChild(tr);
+  });
 }
 
-function recalc() {
-  state.incNata = document.getElementById('incNata').value;
-  state.incThomas = document.getElementById('incThomas').value;
-
-  const total = n(state.incNata) + n(state.incThomas);
-  const totalEff = state.cats.reduce((s,c) => s + n(c.budget) + n(c.carryover), 0);
-  const totalActual = state.cats.reduce((s,c) => s + n(c.actual), 0);
-  const left = total - totalActual;
-
-  document.getElementById('mTotal').textContent = fmt(total);
-  document.getElementById('mBudgeted').textContent = fmt(totalEff);
-
-  const leftEl = document.getElementById('mLeft');
-  leftEl.textContent = fmt(left);
-  leftEl.className = 'metric-val ' + (left < 0 ? 'c-red' : left === 0 ? 'c-amber' : 'c-green');
-
-  updateProgress(total, totalActual);
-  save();
+function perChange(i,val){
+  if(!state.periodicActual) state.periodicActual={};
+  state.periodicActual[i]=val;
+  renderPeriodic(); recalc(); saveState();
 }
 
-function updateProgress(total, totalActual) {
-  const scale = total > 0 ? total : totalActual || 1;
-  const track = document.getElementById('progTrack');
-  const legend = document.getElementById('progLegend');
-  const pctEl = document.getElementById('progPct');
-
-  track.innerHTML = state.cats.map((c,i) => {
-    const pct = Math.min(100, (n(c.actual)/scale)*100);
-    return `<div class="prog-seg" style="width:${pct.toFixed(2)}%;background:${COLORS[i%COLORS.length]}" title="${esc(c.name)}: ${fmt(n(c.actual))}"></div>`;
-  }).join('');
-
-  legend.innerHTML = state.cats.filter(c => n(c.actual)>0).map((c) => {
-    const idx = state.cats.indexOf(c);
-    return `<span class="leg-item"><span class="leg-dot" style="background:${COLORS[idx%COLORS.length]}"></span>${esc(c.name)}</span>`;
-  }).join('');
-
-  const pct = total > 0 ? Math.round((totalActual/total)*100) : 0;
-  pctEl.innerHTML = `<b>${fmt(totalActual)}</b> gastado${total > 0 ? ` (${pct}%)` : ''}`;
+function recalc(){
+  const incNataEl=document.getElementById('incNata');
+  const incThomasEl=document.getElementById('incThomas');
+  if(incNataEl) state.incNata=incNataEl.value;
+  if(incThomasEl) state.incThomas=incThomasEl.value;
+  const total=n(state.incNata)+n(state.incThomas);
+  const catBudget=state.cats.reduce((s,c)=>s+n(c.budget)+n(c.carryover),0);
+  const perBudget=config.periodic.filter((p)=>isDue(p)).reduce((s,p)=>s+n(p.amount),0);
+  const totalBudgeted=catBudget+perBudget;
+  const catActual=state.cats.reduce((s,c)=>s+n(c.actual),0);
+  const perActual=Object.values(state.periodicActual||{}).reduce((s,v)=>s+n(v),0);
+  const totalActual=catActual+perActual;
+  const left=total-totalActual;
+  const mTotal=document.getElementById('mTotal');
+  const mBudgeted=document.getElementById('mBudgeted');
+  const lEl=document.getElementById('mLeft');
+  if(mTotal) mTotal.textContent=fmt(total);
+  if(mBudgeted) mBudgeted.textContent=fmt(totalBudgeted);
+  if(lEl){ lEl.textContent=fmt(left); lEl.className='metric-val '+(left<0?'c-red':left===0?'c-amber':'c-green'); }
+  updateProgress(total,totalActual);
 }
 
-function changeMonth(dir) {
-  curMonth += dir;
-  if (curMonth > 11) { curMonth = 0; curYear++; }
-  if (curMonth < 0) { curMonth = 11; curYear--; }
-  updateLabel();
-  initMonth();
-  render();
+function updateProgress(total,totalActual){
+  const scale=total>0?total:totalActual||1;
+  const allSpend=[...state.cats.map((c,i)=>({v:n(c.actual),color:COLORS[i%COLORS.length],name:c.name}))];
+  document.getElementById('progTrack').innerHTML=allSpend.map(s=>`<div class="prog-seg" style="width:${Math.min(100,(s.v/scale)*100).toFixed(2)}%;background:${s.color}" title="${esc(s.name)}"></div>`).join('');
+  document.getElementById('progLegend').innerHTML=allSpend.filter(s=>s.v>0).map(s=>`<span class="leg-item"><span class="leg-dot" style="background:${s.color}"></span>${esc(s.name)}</span>`).join('');
+  const pct=total>0?Math.round((totalActual/total)*100):0;
+  document.getElementById('progPct').innerHTML=`<b>${fmt(totalActual)}</b> gastado${total>0?` (${pct}%)`:''}`;
 }
 
-function updateLabel() {
-  document.getElementById('monthLabel').textContent = `${MONTHS[curMonth]} ${curYear}`;
+// ── Config screen ──
+function toggleConfig(){
+  configOpen=!configOpen;
+  document.getElementById('configScreen').style.display=configOpen?'block':'none';
+  document.getElementById('monthScreen').style.display=configOpen?'none':'block';
+  document.getElementById('btnConfig').classList.toggle('active',configOpen);
+  if(configOpen) renderConfig();
 }
 
-function esc(s) {
-  return String(s||'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+function renderConfig(){
+  const tbody=document.getElementById('cfgBody');
+  tbody.innerHTML='';
+  config.periodic.forEach((p,i)=>{
+    const due=isDue(p), next=nextDue(p);
+    const tr=document.createElement('tr'); tr.className='cfg-row';
+    // month options
+    const monthOpts=MONTHS.map((m,mi)=>`<option value="${mi}" ${p.startMonth===mi?'selected':''}>${m.substring(0,3)}</option>`).join('');
+    // year options
+    const thisYear=new Date().getFullYear();
+    const yearOpts=[thisYear-1,thisYear,thisYear+1].map(y=>`<option value="${y}" ${p.startYear===y?'selected':''}>${y}</option>`).join('');
+    // every options
+    const everyOpts=[1,2,3,4,6,12].map(v=>`<option value="${v}" ${p.every===v?'selected':''}>${FREQ_LABELS[v]}</option>`).join('');
+    tr.innerHTML=`
+      <td><input class="input-emoji" value="${esc(p.emoji||'📌')}" maxlength="2" oninput="cfgChange(${i},'emoji',this.value)" style="width:38px;padding:4px;border:1px solid var(--border);border-radius:var(--radius-sm);background:var(--surface2);color:var(--text);text-align:center;font-size:.9rem;"/></td>
+      <td><input class="cfg-input" type="text" value="${esc(p.name)}" oninput="cfgChange(${i},'name',this.value)"/></td>
+      <td style="text-align:right"><input class="cfg-input-sm" type="number" value="${esc(p.amount)}" placeholder="—" oninput="cfgChange(${i},'amount',this.value)"/></td>
+      <td><select class="cfg-select" onchange="cfgChange(${i},'every',parseInt(this.value))">${everyOpts}</select></td>
+      <td>
+        <div style="display:flex;gap:4px;align-items:center">
+          <select class="cfg-select" onchange="cfgChange(${i},'startMonth',parseInt(this.value))">${monthOpts}</select>
+          <select class="cfg-select" onchange="cfgChange(${i},'startYear',parseInt(this.value))">${yearOpts}</select>
+        </div>
+      </td>
+      <td style="text-align:right"><span class="next-due${due?' soon':''}">${due?'✓ este mes':next}</span></td>
+      <td><button class="del-btn" onclick="delPeriodic(${i})">✕</button></td>`;
+    tbody.appendChild(tr);
+  });
 }
 
-updateLabel();
+function cfgChange(i,field,val){
+  config.periodic[i][field]=val;
+  saveConfig(config);
+  renderConfig();
+}
+
+function delPeriodic(i){ config.periodic.splice(i,1); saveConfig(config); renderConfig(); }
+
+function addPeriodic(){
+  const name=document.getElementById('cfgName').value.trim(); if(!name)return;
+  const emoji=document.getElementById('cfgEmoji').value.trim()||'📌';
+  config.periodic.push({name,emoji,amount:'',every:1,startYear:curYear,startMonth:curMonth});
+  document.getElementById('cfgName').value=''; document.getElementById('cfgEmoji').value='';
+  saveConfig(config); renderConfig();
+}
+
+function changeMonth(dir){
+  curMonth+=dir; if(curMonth>11){curMonth=0;curYear++;} if(curMonth<0){curMonth=11;curYear--;}
+  document.getElementById('monthLabel').textContent=`${MONTHS[curMonth]} ${curYear}`;
+  initMonth(); renderMonth();
+}
+
+document.getElementById('monthLabel').textContent=`${MONTHS[curMonth]} ${curYear}`;
 initMonth();
-render();
+renderMonth();
 </script>
 </body>
 </html>
