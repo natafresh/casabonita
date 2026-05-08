@@ -1,0 +1,487 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Presupuesto Familiar</title>
+<style>
+  :root {
+    --bg: #faf9f6;
+    --surface: #ffffff;
+    --surface2: #f3f2ee;
+    --border: #e5e3dc;
+    --border2: #d0cdc4;
+    --text: #1a1916;
+    --text2: #6b6860;
+    --text3: #9c9a94;
+    --green: #1a7a55;
+    --green-bg: #eaf5ef;
+    --red: #c0392b;
+    --red-bg: #fdf0ee;
+    --amber: #9a6300;
+    --amber-bg: #fdf5e6;
+    --blue: #1a5fa8;
+    --blue-bg: #eaf1fb;
+    --radius: 10px;
+    --radius-sm: 6px;
+    font-size: 16px;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #151412;
+      --surface: #1e1c19;
+      --surface2: #27251f;
+      --border: #333129;
+      --border2: #4a4840;
+      --text: #f0ede6;
+      --text2: #a8a49b;
+      --text3: #6b6860;
+      --green: #3dc98a;
+      --green-bg: #0d2b1e;
+      --red: #e57373;
+      --red-bg: #2b1212;
+      --amber: #e6b84a;
+      --amber-bg: #2b2206;
+      --blue: #6eb0f5;
+      --blue-bg: #0f2240;
+    }
+  }
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  body { background: var(--bg); color: var(--text); font-family: -apple-system, 'Segoe UI', system-ui, sans-serif; min-height: 100vh; }
+
+  /* Layout */
+  .app { max-width: 760px; margin: 0 auto; padding: 2rem 1rem 4rem; }
+  .top-bar { display: flex; align-items: center; justify-content: space-between; margin-bottom: 2rem; flex-wrap: wrap; gap: 12px; }
+  .app-title { font-size: 1.4rem; font-weight: 600; letter-spacing: -0.02em; }
+  .app-title span { color: var(--text2); font-weight: 400; font-size: 1rem; margin-left: 6px; }
+
+  /* Month nav */
+  .month-nav { display: flex; align-items: center; gap: 6px; }
+  .month-label { font-size: 0.95rem; font-weight: 500; min-width: 140px; text-align: center; }
+  .btn-icon { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-sm); width: 30px; height: 30px; cursor: pointer; color: var(--text2); display: flex; align-items: center; justify-content: center; font-size: 0.9rem; transition: background 0.15s; }
+  .btn-icon:hover { background: var(--surface2); }
+
+  /* Cards */
+  .card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 1.25rem; margin-bottom: 1rem; }
+  .card-title { font-size: 0.72rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.08em; color: var(--text3); margin-bottom: 1rem; }
+
+  /* Income */
+  .income-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 1rem; }
+  @media (max-width: 500px) { .income-grid { grid-template-columns: 1fr; } }
+  .income-field label { display: block; font-size: 0.8rem; color: var(--text2); margin-bottom: 5px; }
+  .input-euro { position: relative; }
+  .input-euro span { position: absolute; left: 10px; top: 50%; transform: translateY(-50%); color: var(--text3); font-size: 0.9rem; pointer-events: none; }
+  .input-euro input { width: 100%; padding: 9px 10px 9px 24px; border: 1px solid var(--border); border-radius: var(--radius-sm); background: var(--surface2); color: var(--text); font-size: 1rem; font-weight: 500; transition: border-color 0.15s; }
+  .input-euro input:focus { outline: none; border-color: var(--border2); background: var(--surface); }
+
+  /* Summary metrics */
+  .metrics { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+  @media (max-width: 480px) { .metrics { grid-template-columns: 1fr 1fr; } }
+  .metric { background: var(--surface2); border-radius: var(--radius-sm); padding: 10px 12px; }
+  .metric-label { font-size: 0.72rem; color: var(--text3); margin-bottom: 3px; }
+  .metric-value { font-size: 1.2rem; font-weight: 600; }
+  .metric-value.total { color: var(--text); }
+  .metric-value.green { color: var(--green); }
+  .metric-value.red { color: var(--red); }
+  .metric-value.amber { color: var(--amber); }
+
+  /* Tabs */
+  .tabs { display: flex; gap: 4px; margin-bottom: 1rem; background: var(--surface2); border-radius: var(--radius-sm); padding: 3px; border: 1px solid var(--border); }
+  .tab { flex: 1; padding: 7px; font-size: 0.82rem; font-weight: 500; border: none; border-radius: calc(var(--radius-sm) - 1px); cursor: pointer; background: transparent; color: var(--text2); transition: all 0.15s; text-align: center; }
+  .tab.active { background: var(--surface); color: var(--text); box-shadow: 0 1px 3px rgba(0,0,0,0.08); }
+
+  /* Category table */
+  .cat-table { width: 100%; border-collapse: collapse; }
+  .cat-table th { font-size: 0.72rem; color: var(--text3); font-weight: 500; padding: 0 6px 8px; text-align: right; }
+  .cat-table th:first-child { text-align: left; }
+  .cat-table tr.cat-row td { border-top: 1px solid var(--border); padding: 8px 6px; vertical-align: middle; }
+  .cat-table tr.cat-row:first-of-type td { border-top: none; }
+  .cat-name-cell { display: flex; align-items: center; gap: 8px; font-size: 0.9rem; }
+  .cat-emoji { font-size: 1rem; flex-shrink: 0; }
+  .cat-name-text { color: var(--text); }
+  .cat-input { width: 80px; padding: 5px 7px; border: 1px solid transparent; border-radius: var(--radius-sm); background: transparent; color: var(--text); font-size: 0.9rem; text-align: right; transition: all 0.15s; }
+  .cat-input:hover { border-color: var(--border); background: var(--surface2); }
+  .cat-input:focus { outline: none; border-color: var(--border2); background: var(--surface2); }
+  .diff-cell { font-size: 0.82rem; font-weight: 500; text-align: right; min-width: 60px; }
+  .diff-ok { color: var(--green); }
+  .diff-over { color: var(--red); }
+  .diff-neutral { color: var(--text3); }
+  .del-btn { background: none; border: none; cursor: pointer; color: var(--text3); padding: 2px 4px; border-radius: 4px; font-size: 0.85rem; transition: color 0.15s; }
+  .del-btn:hover { color: var(--red); }
+
+  /* Add row */
+  .add-row { display: flex; gap: 8px; margin-top: 12px; align-items: center; }
+  .add-name-input { flex: 1; padding: 7px 10px; border: 1px dashed var(--border2); border-radius: var(--radius-sm); background: transparent; color: var(--text); font-size: 0.88rem; }
+  .add-name-input::placeholder { color: var(--text3); }
+  .add-emoji-input { width: 46px; padding: 7px 6px; border: 1px dashed var(--border2); border-radius: var(--radius-sm); background: transparent; color: var(--text); font-size: 0.9rem; text-align: center; }
+  .btn-add { padding: 7px 14px; border: 1px solid var(--border2); border-radius: var(--radius-sm); background: none; cursor: pointer; color: var(--text2); font-size: 0.82rem; white-space: nowrap; transition: background 0.15s; }
+  .btn-add:hover { background: var(--surface2); }
+
+  /* Progress bar */
+  .progress-wrap { margin-top: 14px; }
+  .progress-track { height: 6px; border-radius: 3px; background: var(--surface2); border: 1px solid var(--border); overflow: hidden; display: flex; }
+  .progress-seg { height: 100%; transition: width 0.3s ease; }
+  .progress-overflow { background: var(--red) !important; }
+  .progress-footer { display: flex; justify-content: space-between; align-items: center; margin-top: 8px; flex-wrap: wrap; gap: 6px; }
+  .progress-legend { display: flex; flex-wrap: wrap; gap: 10px; }
+  .legend-item { display: flex; align-items: center; gap: 4px; font-size: 0.72rem; color: var(--text2); }
+  .legend-dot { width: 8px; height: 8px; border-radius: 2px; flex-shrink: 0; }
+  .progress-summary { font-size: 0.78rem; color: var(--text2); }
+  .progress-summary b { color: var(--text); }
+
+  /* Reservas section */
+  .reservas-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  @media (max-width: 500px) { .reservas-grid { grid-template-columns: 1fr; } }
+  .reserva-card { background: var(--surface2); border-radius: var(--radius-sm); padding: 10px 12px; border: 1px solid var(--border); }
+  .reserva-name { font-size: 0.82rem; color: var(--text2); margin-bottom: 6px; display: flex; align-items: center; gap: 6px; }
+  .reserva-inputs { display: flex; gap: 6px; align-items: center; }
+  .reserva-input { flex: 1; padding: 5px 7px; border: 1px solid var(--border); border-radius: var(--radius-sm); background: var(--surface); color: var(--text); font-size: 0.9rem; }
+  .reserva-label { font-size: 0.72rem; color: var(--text3); white-space: nowrap; }
+  .reserva-del { background: none; border: none; cursor: pointer; color: var(--text3); font-size: 0.8rem; padding: 2px; }
+  .reserva-del:hover { color: var(--red); }
+
+  /* Empty state */
+  .empty { text-align: center; padding: 2rem; color: var(--text3); font-size: 0.88rem; }
+
+  /* Footer */
+  .footer { text-align: center; margin-top: 2rem; font-size: 0.72rem; color: var(--text3); }
+</style>
+</head>
+<body>
+<div class="app">
+
+  <div class="top-bar">
+    <div class="app-title">Presupuesto <span>Nata & Thomas</span></div>
+    <div class="month-nav">
+      <button class="btn-icon" onclick="changeMonth(-1)" title="Mes anterior">&#8249;</button>
+      <span class="month-label" id="monthLabel"></span>
+      <button class="btn-icon" onclick="changeMonth(1)" title="Mes siguiente">&#8250;</button>
+    </div>
+  </div>
+
+  <!-- Ingresos -->
+  <div class="card">
+    <div class="card-title">Ingresos del mes</div>
+    <div class="income-grid">
+      <div class="income-field">
+        <label>Nata</label>
+        <div class="input-euro"><span>€</span><input type="number" id="incNata" placeholder="0" oninput="recalc()" /></div>
+      </div>
+      <div class="income-field">
+        <label>Thomas</label>
+        <div class="input-euro"><span>€</span><input type="number" id="incThomas" placeholder="0" oninput="recalc()" /></div>
+      </div>
+    </div>
+    <div class="metrics">
+      <div class="metric">
+        <div class="metric-label">Ingresos totales</div>
+        <div class="metric-value total" id="mTotal">€0</div>
+      </div>
+      <div class="metric">
+        <div class="metric-label">Total presupuestado</div>
+        <div class="metric-value amber" id="mBudgeted">€0</div>
+      </div>
+      <div class="metric">
+        <div class="metric-label">Restante</div>
+        <div class="metric-value green" id="mRemaining">€0</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Tabs -->
+  <div class="tabs">
+    <button class="tab active" id="tab-btn-gastos" onclick="switchTab('gastos',this)">Gastos</button>
+    <button class="tab" id="tab-btn-reservas" onclick="switchTab('reservas',this)">Reservas</button>
+  </div>
+
+  <!-- Gastos tab -->
+  <div id="tab-gastos">
+    <div class="card">
+      <table class="cat-table">
+        <thead>
+          <tr>
+            <th style="text-align:left">Categoría</th>
+            <th>Presupuesto</th>
+            <th>Real</th>
+            <th>+/−</th>
+            <th></th>
+          </tr>
+        </thead>
+        <tbody id="cats-body"></tbody>
+      </table>
+      <div class="add-row">
+        <input class="add-emoji-input" id="newEmoji" placeholder="📌" maxlength="2"/>
+        <input class="add-name-input" id="newName" placeholder="Nueva categoría…" onkeydown="if(event.key==='Enter')addCat()"/>
+        <button class="btn-add" onclick="addCat()">+ Añadir</button>
+      </div>
+      <div class="progress-wrap">
+        <div class="progress-track" id="prog-track"></div>
+        <div class="progress-footer">
+          <div class="progress-legend" id="prog-legend"></div>
+          <div class="progress-summary" id="prog-summary"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Reservas tab -->
+  <div id="tab-reservas" style="display:none">
+    <div class="card">
+      <div class="card-title">Gastos irregulares — reserva mensual</div>
+      <div class="reservas-grid" id="reservas-grid"></div>
+      <div class="add-row" style="margin-top:14px">
+        <input class="add-emoji-input" id="resEmoji" placeholder="🎯" maxlength="2"/>
+        <input class="add-name-input" id="resName" placeholder="Nueva reserva (ej: vacaciones)…" onkeydown="if(event.key==='Enter')addReserva()"/>
+        <button class="btn-add" onclick="addReserva()">+ Añadir</button>
+      </div>
+      <div style="margin-top:12px; font-size:0.78rem; color:var(--text3);">
+        Cada reserva: cuánto apartas al mes y cuánto llevas acumulado.
+      </div>
+    </div>
+  </div>
+
+  <div class="footer">Datos guardados en tu navegador · <span id="lastSaved"></span></div>
+</div>
+
+<script>
+const MONTHS = ['Enero','Febrero','Marzo','Abril','Mayo','Junio','Julio','Agosto','Septiembre','Octubre','Noviembre','Diciembre'];
+const COLORS = ['#1a7a55','#1a5fa8','#9a6300','#8b3a9e','#c0392b','#1a7070','#6b5ea8','#2e7d32','#ad4f1a','#1a5f7a'];
+
+const now = new Date();
+let curYear = now.getFullYear();
+let curMonth = now.getMonth();
+
+function monthKey() { return `budget_${curYear}_${String(curMonth+1).padStart(2,'0')}`; }
+
+const DEFAULT_CATS = [
+  {name:'Hipoteca / alquiler', emoji:'🏠', budget:'', actual:''},
+  {name:'Suministros', emoji:'💡', budget:'', actual:''},
+  {name:'Supermercado', emoji:'🛒', budget:'', actual:''},
+  {name:'Colegio / guardería', emoji:'👶', budget:'', actual:''},
+  {name:'Seguros', emoji:'🛡️', budget:'', actual:''},
+  {name:'Transporte', emoji:'🚌', budget:'', actual:''},
+  {name:'Ocio & restaurantes', emoji:'🍽️', budget:'', actual:''},
+  {name:'Ahorro', emoji:'💰', budget:'', actual:''},
+];
+const DEFAULT_RESERVAS = [
+  {name:'Vacaciones', emoji:'✈️', monthly:'', accumulated:''},
+  {name:'Dentista / médico', emoji:'🦷', monthly:'', accumulated:''},
+  {name:'Emergencias', emoji:'🔧', monthly:'', accumulated:''},
+];
+
+let state = {};
+
+function loadState() {
+  const raw = localStorage.getItem(monthKey());
+  if (raw) {
+    try { state = JSON.parse(raw); } catch(e) { state = defaultState(); }
+  } else {
+    state = defaultState();
+  }
+  applyState();
+}
+
+function defaultState() {
+  return {
+    incNata: '', incThomas: '',
+    cats: DEFAULT_CATS.map(c => ({...c})),
+    reservas: DEFAULT_RESERVAS.map(r => ({...r}))
+  };
+}
+
+function saveState() {
+  localStorage.setItem(monthKey(), JSON.stringify(state));
+  const now2 = new Date();
+  document.getElementById('lastSaved').textContent = `Guardado ${now2.getHours().toString().padStart(2,'0')}:${now2.getMinutes().toString().padStart(2,'0')}`;
+}
+
+function applyState() {
+  document.getElementById('incNata').value = state.incNata || '';
+  document.getElementById('incThomas').value = state.incThomas || '';
+  renderCats();
+  renderReservas();
+  recalc();
+}
+
+function n(v) { return parseFloat(v) || 0; }
+function fmt(v) { return '€' + Math.round(v).toLocaleString('es-ES'); }
+
+function recalc() {
+  state.incNata = document.getElementById('incNata').value;
+  state.incThomas = document.getElementById('incThomas').value;
+
+  const total = n(state.incNata) + n(state.incThomas);
+  const totalBudget = (state.cats || []).reduce((s,c) => s + n(c.budget), 0)
+    + (state.reservas || []).reduce((s,r) => s + n(r.monthly), 0);
+  const remaining = total - totalBudget;
+
+  document.getElementById('mTotal').textContent = fmt(total);
+  document.getElementById('mBudgeted').textContent = fmt(totalBudget);
+
+  const remEl = document.getElementById('mRemaining');
+  remEl.textContent = fmt(remaining);
+  remEl.className = 'metric-value ' + (remaining < 0 ? 'red' : remaining === 0 ? 'amber' : 'green');
+
+  updateProgress(total);
+  saveState();
+}
+
+function renderCats() {
+  const tbody = document.getElementById('cats-body');
+  tbody.innerHTML = '';
+  (state.cats || []).forEach((cat, i) => {
+    const diff = n(cat.budget) - n(cat.actual);
+    const hasBudget = n(cat.budget) > 0 || n(cat.actual) > 0;
+    const diffClass = !hasBudget ? 'diff-neutral' : diff > 0 ? 'diff-ok' : diff < 0 ? 'diff-over' : 'diff-neutral';
+    const diffText = !hasBudget ? '—' : (diff >= 0 ? '+' : '') + Math.round(diff).toLocaleString('es-ES');
+    const tr = document.createElement('tr');
+    tr.className = 'cat-row';
+    tr.innerHTML = `
+      <td><div class="cat-name-cell"><span class="cat-emoji">${esc(cat.emoji||'📌')}</span><span class="cat-name-text">${esc(cat.name)}</span></div></td>
+      <td><input class="cat-input" type="number" placeholder="—" value="${esc(cat.budget)}" oninput="catChange(${i},'budget',this.value)" /></td>
+      <td><input class="cat-input" type="number" placeholder="—" value="${esc(cat.actual)}" oninput="catChange(${i},'actual',this.value)" /></td>
+      <td class="diff-cell ${diffClass}">${diffText}</td>
+      <td><button class="del-btn" onclick="delCat(${i})" title="Eliminar">✕</button></td>
+    `;
+    tbody.appendChild(tr);
+  });
+  if ((state.cats||[]).length === 0) {
+    const tr = document.createElement('tr');
+    tr.innerHTML = '<td colspan="5"><div class="empty">Sin categorías. Añade una abajo.</div></td>';
+    tbody.appendChild(tr);
+  }
+}
+
+function catChange(i, field, val) {
+  state.cats[i][field] = val;
+  const diff = n(state.cats[i].budget) - n(state.cats[i].actual);
+  const hasBudget = n(state.cats[i].budget) > 0 || n(state.cats[i].actual) > 0;
+  const tr = document.getElementById('cats-body').querySelectorAll('tr.cat-row')[i];
+  if (tr) {
+    const diffEl = tr.querySelector('.diff-cell');
+    diffEl.textContent = !hasBudget ? '—' : (diff >= 0 ? '+' : '') + Math.round(diff).toLocaleString('es-ES');
+    diffEl.className = 'diff-cell ' + (!hasBudget ? 'diff-neutral' : diff > 0 ? 'diff-ok' : diff < 0 ? 'diff-over' : 'diff-neutral');
+  }
+  recalc();
+}
+
+function delCat(i) {
+  state.cats.splice(i, 1);
+  renderCats();
+  recalc();
+}
+
+function addCat() {
+  const name = document.getElementById('newName').value.trim();
+  if (!name) return;
+  const emoji = document.getElementById('newEmoji').value.trim() || '📌';
+  state.cats.push({name, emoji, budget:'', actual:''});
+  document.getElementById('newName').value = '';
+  document.getElementById('newEmoji').value = '';
+  renderCats();
+  recalc();
+}
+
+function renderReservas() {
+  const grid = document.getElementById('reservas-grid');
+  grid.innerHTML = '';
+  (state.reservas || []).forEach((r, i) => {
+    const div = document.createElement('div');
+    div.className = 'reserva-card';
+    div.innerHTML = `
+      <div class="reserva-name">
+        <span>${esc(r.emoji||'🎯')}</span>
+        <span>${esc(r.name)}</span>
+        <button class="reserva-del" onclick="delReserva(${i})" title="Eliminar">✕</button>
+      </div>
+      <div class="reserva-inputs">
+        <div>
+          <div class="reserva-label">Aparto al mes</div>
+          <input class="reserva-input" type="number" placeholder="0" value="${esc(r.monthly)}" oninput="resChange(${i},'monthly',this.value)" />
+        </div>
+        <div>
+          <div class="reserva-label">Acumulado</div>
+          <input class="reserva-input" type="number" placeholder="0" value="${esc(r.accumulated)}" oninput="resChange(${i},'accumulated',this.value)" />
+        </div>
+      </div>
+    `;
+    grid.appendChild(div);
+  });
+  if ((state.reservas||[]).length === 0) {
+    grid.innerHTML = '<div class="empty" style="grid-column:1/-1">Sin reservas. Añade una abajo.</div>';
+  }
+}
+
+function resChange(i, field, val) {
+  state.reservas[i][field] = val;
+  recalc();
+}
+
+function delReserva(i) {
+  state.reservas.splice(i, 1);
+  renderReservas();
+  recalc();
+}
+
+function addReserva() {
+  const name = document.getElementById('resName').value.trim();
+  if (!name) return;
+  const emoji = document.getElementById('resEmoji').value.trim() || '🎯';
+  state.reservas.push({name, emoji, monthly:'', accumulated:''});
+  document.getElementById('resName').value = '';
+  document.getElementById('resEmoji').value = '';
+  renderReservas();
+  recalc();
+}
+
+function updateProgress(total) {
+  const track = document.getElementById('prog-track');
+  const legend = document.getElementById('prog-legend');
+  const summary = document.getElementById('prog-summary');
+  const cats = state.cats || [];
+  const scale = total > 0 ? total : cats.reduce((s,c) => s + n(c.actual), 0) || 1;
+  const totalActual = cats.reduce((s,c) => s + n(c.actual), 0);
+
+  track.innerHTML = cats.map((c,i) => {
+    const pct = Math.min(100, (n(c.actual)/scale)*100);
+    return `<div class="progress-seg" style="width:${pct.toFixed(2)}%;background:${COLORS[i%COLORS.length]}" title="${esc(c.name)}: ${fmt(n(c.actual))}"></div>`;
+  }).join('');
+
+  legend.innerHTML = cats.filter(c => n(c.actual)>0).map((c,i) => {
+    const realI = cats.indexOf(c);
+    return `<span class="legend-item"><span class="legend-dot" style="background:${COLORS[realI%COLORS.length]}"></span>${esc(c.name)}</span>`;
+  }).join('');
+
+  const pctUsed = total > 0 ? Math.round((totalActual/total)*100) : 0;
+  summary.innerHTML = `<b>${fmt(totalActual)}</b> gastado (${pctUsed}%)`;
+}
+
+function changeMonth(dir) {
+  curMonth += dir;
+  if (curMonth > 11) { curMonth = 0; curYear++; }
+  if (curMonth < 0) { curMonth = 11; curYear--; }
+  updateMonthLabel();
+  loadState();
+}
+
+function updateMonthLabel() {
+  document.getElementById('monthLabel').textContent = `${MONTHS[curMonth]} ${curYear}`;
+}
+
+function switchTab(tab, btn) {
+  document.getElementById('tab-gastos').style.display = tab === 'gastos' ? 'block' : 'none';
+  document.getElementById('tab-reservas').style.display = tab === 'reservas' ? 'block' : 'none';
+  document.querySelectorAll('.tab').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+}
+
+function esc(s) {
+  if (s === undefined || s === null) return '';
+  return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+}
+
+updateMonthLabel();
+loadState();
+</script>
+</body>
+</html>
